@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Generate Favicon</title>
+  </head>
+  <body>
+    <h1>Weather Now Favicon Generator</h1>
+    <p>Right-click on the icon below and save as favicon.png</p>
+
+    <canvas id="faviconCanvas" width="64" height="64"></canvas>
+
+    <script>
+      const canvas = document.getElementById("faviconCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // Create gradient background
+      const gradient = ctx.createLinearGradient(0, 0, 64, 64);
+      gradient.addColorStop(0, "#FFD700");
+      gradient.addColorStop(1, "#FFA500");
+
+      // Draw background circle
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(32, 32, 30, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Draw sun rays
+      ctx.fillStyle = "#FFD700";
+      ctx.globalAlpha = 0.8;
+
+      // Vertical rays
+      ctx.fillRect(30, 8, 4, 8);
+      ctx.fillRect(30, 48, 4, 8);
+
+      // Horizontal rays
+      ctx.fillRect(8, 30, 8, 4);
+      ctx.fillRect(48, 30, 8, 4);
+
+      // Diagonal rays
+      ctx.save();
+      ctx.translate(18, 18);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-3, -3, 6, 6);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(46, 46);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillRect(-3, -3, 6, 6);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(46, 18);
+      ctx.rotate(-Math.PI / 4);
+      ctx.fillRect(-3, -3, 6, 6);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(18, 46);
+      ctx.rotate(-Math.PI / 4);
+      ctx.fillRect(-3, -3, 6, 6);
+      ctx.restore();
+
+      // Draw cloud
+      ctx.globalAlpha = 0.9;
+      const cloudGradient = ctx.createLinearGradient(0, 0, 64, 64);
+      cloudGradient.addColorStop(0, "#87CEEB");
+      cloudGradient.addColorStop(1, "#4682B4");
+      ctx.fillStyle = cloudGradient;
+
+      // Cloud circles
+      ctx.beginPath();
+      ctx.arc(25, 35, 8, 0, 2 * Math.PI);
+      ctx.arc(35, 35, 10, 0, 2 * Math.PI);
+      ctx.arc(45, 35, 8, 0, 2 * Math.PI);
+      ctx.arc(30, 28, 6, 0, 2 * Math.PI);
+      ctx.arc(40, 28, 7, 0, 2 * Math.PI);
+      ctx.fill();
+
+      // Add shadow
+      ctx.globalAlpha = 0.1;
+      ctx.fillStyle = "#000000";
+      ctx.beginPath();
+      ctx.arc(25, 37, 8, 0, 2 * Math.PI);
+      ctx.arc(35, 37, 10, 0, 2 * Math.PI);
+      ctx.arc(45, 37, 8, 0, 2 * Math.PI);
+      ctx.arc(30, 30, 6, 0, 2 * Math.PI);
+      ctx.arc(40, 30, 7, 0, 2 * Math.PI);
+      ctx.fill();
+
+      console.log("Favicon generated! Right-click and save as favicon.png");
+    </script>
+  </body>
+</html>
